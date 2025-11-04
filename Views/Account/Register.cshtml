@@ -1,0 +1,58 @@
+@model IdentityWithEF.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+    var courses = ViewBag.Courses as string[] ?? new string[] { };
+}
+
+<h2>Register</h2>
+
+<form asp-action="Register" method="post">
+    <div>
+        <label asp-for="FirstName"></label>
+        <input asp-for="FirstName" />
+        <span asp-validation-for="FirstName"></span>
+    </div>
+    <div>
+        <label asp-for="LastName"></label>
+        <input asp-for="LastName" />
+        <span asp-validation-for="LastName"></span>
+    </div>
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+    <div>
+        <label asp-for="Password"></label>
+        <input asp-for="Password" />
+        <span asp-validation-for="Password"></span>
+    </div>
+    <div>
+        <label asp-for="Course"></label>
+        <select asp-for="Course">
+            <option value="">-- Select Course --</option>
+            @foreach (var c in courses)
+            {
+                <option value="@c">@c</option>
+            }
+        </select>
+        <span asp-validation-for="Course"></span>
+    </div>
+    <div>
+        <label>Gender</label>
+        <div>
+            <input type="radio" asp-for="Gender" value="Male" /> Male
+            <input type="radio" asp-for="Gender" value="Female" /> Female
+        </div>
+        <span asp-validation-for="Gender"></span>
+    </div>
+    <button type="submit">Register</button>
+</form>
+
+<div>
+    <a asp-action="Login">Already have an account? Login</a>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

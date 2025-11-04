@@ -1,0 +1,16 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject UserManager<IdentityWithEF.Models.ApplicationUser> UserManager
+@{
+    ViewData["Title"] = "Home";
+    var user = UserManager.GetUserAsync(User).Result;
+}
+
+<h2>Welcome, @user?.FirstName @user?.LastName!</h2>
+
+<p>Your email: @user?.Email</p>
+<p>Your course: @user?.Course</p>
+<p>Your gender: @user?.Gender</p>
+
+<form asp-controller="Account" asp-action="Logout" method="post">
+    <button type="submit">Logout</button>
+</form>
